@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Gift for Christine ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #45172e, #180914 75%);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    text-align: center;
+    padding: 25px 0;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 480px;
+    padding: 35px 22px;
+    border: 1px solid #d65b89;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 40px #e94d8550;
+    backdrop-filter: blur(12px);
+    z-index: 2;
+    position: relative;
+}
+
+.date {
+    color: #ffabc9;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #ffabc9;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #f8dce8;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff75a5, #c52c69);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4c8b66;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #ff4c8b;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ROSE SCENE */
+
+.scene {
+    height: 330px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.rose {
+    position: relative;
+    width: 180px;
+    height: 290px;
+    transform-style: preserve-3d;
+    animation: sway 5s ease-in-out infinite;
+}
+
+.flower {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    left: 10px;
+    top: 5px;
+    transform-style: preserve-3d;
+    animation: bloom 2s ease-out forwards,
+               rotateRose 15s linear infinite 2s;
+}
+
+/* OUTER PETALS */
+
+.petal {
+    position: absolute;
+    width: 75px;
+    height: 105px;
+    left: 42px;
+    top: 28px;
+    border-radius: 50% 50% 45% 45%;
+
+    background: linear-gradient(
+        140deg,
+        #ffb5d0 0%,
+        #ff5d9b 35%,
+        #e9005c 75%,
+        #8c003c 100%
+    );
+
+    box-shadow:
+        inset -8px -10px 15px #94003c,
+        inset 5px 5px 12px #ffd0e1,
+        0 0 12px #ff4c91;
+
+    transform-origin: 50% 90%;
+}
+
+.petal:nth-child(1) {
+    transform: rotateY(0deg) translateZ(28px) rotateX(-15deg);
+}
+
+.petal:nth-child(2) {
+    transform: rotateY(72deg) translateZ(28px) rotateX(-15deg);
+}
+
+.petal:nth-child(3) {
+    transform: rotateY(144deg) translateZ(28px) rotateX(-15deg);
+}
+
+.petal:nth-child(4) {
+    transform: rotateY(216deg) translateZ(28px) rotateX(-15deg);
+}
+
+.petal:nth-child(5) {
+    transform: rotateY(288deg) translateZ(28px) rotateX(-15deg);
+}
+
+/* INNER PETALS */
+
+.inner {
+    width: 58px;
+    height: 78px;
+    left: 50px;
+    top: 47px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd0e2,
+        #ff5798 45%,
+        #b90051
+    );
+
+    z-index: 3;
+}
+
+.petal:nth-child(6) {
+    transform: rotateY(0deg) translateZ(47px) rotateX(-25deg);
+}
+
+.petal:nth-child(7) {
+    transform: rotateY(120deg) translateZ(47px) rotateX(-25deg);
+}
+
+.petal:nth-child(8) {
+    transform: rotateY(240deg) translateZ(47px) rotateX(-25deg);
+}
+
+/* ROSE CENTER */
+
+.center {
+    position: absolute;
+    width: 37px;
+    height: 45px;
+    left: 61px;
+    top: 65px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffdae8,
+        #ff478b 45%,
+        #a90048
+    );
+
+    box-shadow: 0 0 15px #ff78ac;
+    transform: translateZ(60px);
+    z-index: 5;
+}
+
+/* STEM */
+
+.stem {
+    position: absolute;
+    width: 10px;
+    height: 155px;
+    top: 137px;
+    left: 86px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to right,
+        #16451e,
+        #69bd66,
+        #16451e
+    );
+
+    transform: rotate(-5deg);
+    box-shadow: 0 0 8px #3c9d4a;
+}
+
+/* LEAVES */
+
+.leaf {
+    position: absolute;
+    width: 72px;
+    height: 34px;
+    border-radius: 100% 0 100% 0;
+
+    background: linear-gradient(
+        135deg,
+        #a3e87b,
+        #3c9b46,
+        #145c2b
+    );
+
+    box-shadow: inset 2px 3px 8px #c6ff9e;
+}
+
+.leaf::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 85%;
+    top: 50%;
+    left: 5%;
+    background: #b9ef8c;
+    transform: rotate(-12deg);
+}
+
+.leaf.one {
+    top: 195px;
+    left: 25px;
+    transform: rotate(25deg);
+}
+
+.leaf.two {
+    top: 235px;
+    left: 87px;
+    transform: rotate(195deg);
+}
+
+/* ANIMATIONS */
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotateY(-12deg) rotateZ(-5deg);
+    }
+
+    50% {
+        transform: rotateY(12deg) rotateZ(5deg);
+    }
+}
+
+@keyframes rotateRose {
+    from {
+        transform: rotateY(0deg) rotateX(8deg);
+    }
+
+    to {
+        transform: rotateY(360deg) rotateX(8deg);
+    }
+}
+
+@keyframes bloom {
+    0% {
+        transform: scale(0.1) rotateX(40deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) rotateX(8deg);
+        opacity: 1;
+    }
+}
+
+/* GIFT HEADING */
+
+h2 {
+    color: #ffabc9;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.gift-text {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.small {
+    color: #ff9fbd;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* LOVE LETTER */
+
+.letter-message {
+    margin-top: 35px;
+    padding: 25px 20px;
+    text-align: left;
+    background: rgba(255, 180, 210, 0.07);
+    border: 1px solid rgba(255, 150, 190, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 90, 150, 0.08);
+}
+
+.letter-message h3 {
+    color: #ffabc9;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.letter-message p {
+    color: #f8dce8;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.letter-message .signature {
+    text-align: center;
+    color: #ffabc9;
+    font-size: 19px;
+    margin-top: 25px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff83b1;
+    animation: rise 8s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* GIFT SCREEN SCROLL */
+
+#gift {
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d65b89 transparent;
+}
+
+#gift::-webkit-scrollbar {
+    width: 5px;
+}
+
+#gift::-webkit-scrollbar-thumb {
+    background: #d65b89;
+    border-radius: 10px;
+}
+
+@media(max-width: 400px) {
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .letter-message {
+        padding: 20px 15px;
+    }
+}
+
+/* DAY 2 - HELLO KITTY INSPIRED GIFT */
+
+#helloKittyPage, #reasonsPage {
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+#helloKittyPage {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+#helloKittyPage .kitty-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#helloKittyPage .kitty {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#helloKittyPage .brown-note {
+    text-align: center;
+}
+
+#helloKittyPage {
+    scrollbar-color: #9b7655 transparent;
+}
+
+#reasonsPage {
+    scrollbar-color: #b77b9c transparent;
+}
+
+.brown-theme {
+    border-color: #b58a65;
+    background: rgba(255,245,230,.08);
+    box-shadow: 0 0 35px #9a704b40;
+}
+
+.brown-theme h1, .brown-theme h2, .brown-theme h3 {
+    color: #e6c5a5;
+}
+
+.brown-theme p {
+    color: #f4e6d8;
+}
+
+.brown-theme button {
+    background: linear-gradient(135deg,#a77b56,#68452f);
+    box-shadow: 0 0 18px #8a634b66;
+}
+
+.brown-theme button:hover {
+    box-shadow: 0 0 28px #c49a75;
+}
+
+.kitty-stage {
+    height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.kitty {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    animation: kittyFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 14px #0005);
+}
+
+.kitty-head {
+    position: absolute;
+    width: 150px;
+    height: 125px;
+    left: 20px;
+    top: 42px;
+    background: #6b4935;
+    border-radius: 48% 48% 43% 43%;
+}
+
+.kitty-ear {
+    position: absolute;
+    top: 15px;
+    width: 62px;
+    height: 75px;
+    background: #6b4935;
+}
+
+.kitty-ear.left {
+    left: 25px;
+    transform: rotate(-24deg);
+    clip-path: polygon(0 100%,12% 0,100% 70%);
+}
+
+.kitty-ear.right {
+    right: 25px;
+    transform: rotate(24deg);
+    clip-path: polygon(0 70%,88% 0,100% 100%);
+}
+
+.kitty-eye {
+    position: absolute;
+    width: 9px;
+    height: 13px;
+    border-radius: 50%;
+    background: #f8e9d8;
+    top: 93px;
+    z-index: 2;
+}
+
+.kitty-eye.left {
+    left: 61px;
+}
+
+.kitty-eye.right {
+    right: 61px;
+}
+
+.kitty-nose {
+    position: absolute;
+    width: 12px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e8b978;
+    left: 89px;
+    top: 112px;
+    z-index: 2;
+}
+
+.kitty-whisker {
+    position: absolute;
+    height: 2px;
+    width: 32px;
+    background: #e8d2bc;
+    top: 119px;
+    z-index: 2;
+}
+
+.kitty-whisker.w1 {
+    left: 5px;
+    transform: rotate(10deg);
+}
+
+.kitty-whisker.w2 {
+    left: 5px;
+    top: 132px;
+    transform: rotate(-8deg);
+}
+
+.kitty-whisker.w3 {
+    right: 5px;
+    transform: rotate(-10deg);
+}
+
+.kitty-whisker.w4 {
+    right: 5px;
+    top: 132px;
+    transform: rotate(8deg);
+}
+
+.kitty-bow {
+    position: absolute;
+    width: 42px;
+    height: 27px;
+    right: 8px;
+    top: 31px;
+    z-index: 4;
+}
+
+.kitty-bow:before, .kitty-bow:after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 23px;
+    background: #c69a72;
+    border: 2px solid #e4c3a3;
+}
+
+.kitty-bow:before {
+    left: 0;
+    border-radius: 80% 20% 60% 40%;
+    transform: rotate(25deg);
+}
+
+.kitty-bow:after {
+    right: 0;
+    border-radius: 20% 80% 40% 60%;
+    transform: rotate(-25deg);
+}
+
+.kitty-bow span {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ead0b5;
+    left: 15px;
+    top: 8px;
+    z-index: 2;
+}
+
+@keyframes kittyFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+.brown-note {
+    padding: 18px;
+    margin-top: 18px;
+    border: 1px solid #b58a6555;
+    border-radius: 18px;
+    background: #5b3d2b55;
+    text-align: left;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.time-box {
+    min-width: 65px;
+    padding: 12px 8px;
+    border-radius: 13px;
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 25px;
+    color: #ffe0c0;
+}
+
+.time-box span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #e8cbb1;
+}
+
+.lock-message {
+    color: #f5d8b9 !important;
+    font-size: 13px;
+}
+
+/* DAY 3 - DIARY */
+
+.diary-theme {
+    background: rgba(255,235,243,.09);
+    border-color: #d99ab7;
+    box-shadow: 0 0 35px #d96b9b35;
+}
+
+.diary-theme h1, .diary-theme h2, .diary-theme h3 {
+    color: #ffc3dc;
+}
+
+.diary-cover {
+    padding: 30px 18px;
+    border: 2px solid #e9a9c6;
+    border-radius: 16px;
+    background: linear-gradient(145deg,#75445e,#3e2638);
+    box-shadow: inset 0 0 0 6px #ffffff12,0 12px 25px #0004;
+}
+
+.diary-cover .book-heart {
+    font-size: 48px;
+    margin: 8px;
+}
+
+.diary-page {
+    background: #fff4e9;
+    color: #68485a;
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin: 18px 0;
+    text-align: left;
+    min-height: 245px;
+    box-shadow: 0 8px 22px #0003;
+}
+
+.diary-page h3 {
+    color: #9c5878;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.reason-list {
+    list-style: none;
+    counter-reset: reason;
+}
+
+.reason-list li {
+    padding: 9px 5px;
+    border-bottom: 1px dashed #d9b7c5;
+    color: #68485a;
+    line-height: 1.5;
+}
+
+.reason-list li span {
+    color: #b05f86;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.diary-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.diary-controls button {
+    margin-top: 8px;
+    padding: 11px 20px;
+}
+
+.diary-progress {
+    color: #f5c6d9;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.final-diary-letter {
+    text-align: left;
+    padding: 20px;
+    border-radius: 16px;
+    background: #ffffff0d;
+    border: 1px solid #e9a9c655;
+    margin-top: 18px;
+}
+
+@media(max-width:400px) {
+    .kitty {
+        transform: scale(.9);
+    }
+
+    .time-box {
+        min-width: 58px;
+    }
+
+    .diary-page {
+        padding: 18px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- WELCOME SCREEN -->
+
+    <div id="welcome">
+
+        <div class="date">DECEMBER 16, 2026</div>
+
+        <h1>Hi, Christine! ❤️</h1>
+
+        <p>
+            I have something special prepared for you.
+        </p>
+
+        <p>
+            Starting today, you will receive little gifts
+            inspired by every letter of your name.
+        </p>
+
+        <p>
+            Nine letters, nine little surprises,
+            and one person who deserves them all.
+        </p>
+
+        <button onclick="reveal()">
+            Open Your First Gift 🎁
+        </button>
+
+    </div>
+
+
+    <!-- FIRST GIFT -->
+
+    <div id="gift" class="hidden">
+
+        <div class="date">DAY 1 • DECEMBER 16</div>
+
+        <h2>C is for Christine</h2>
+
+        <!-- PINK 3D ROSE -->
+
+        <div class="scene">
+
+            <div class="rose">
+
+                <div class="flower">
+
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+
+                    <div class="petal inner"></div>
+                    <div class="petal inner"></div>
+                    <div class="petal inner"></div>
+
+                    <div class="center"></div>
+
+                </div>
+
+                <div class="stem"></div>
+
+                <div class="leaf one"></div>
+                <div class="leaf two"></div>
+
+            </div>
+
+        </div>
+
+        <h2>C is for Coding 💻</h2>
+
+        <p class="gift-text">
+            A little flower made with lines of code,
+            but the thought behind it is something
+            words cannot fully explain.
+        </p>
+
+        <p>
+            I made this little gift just for you,
+            because you deserve something beautiful.
+        </p>
+
+        <p style="color:#ff9fbd;">
+            One letter down, eight more surprises to go. ❤️
+        </p>
+
+
+        <!-- PERSONAL LOVE LETTER -->
+
+        <div class="letter-message">
+
+            <h3>A Little Letter For You, Christine 💗</h3>
+
+            <p>
+                My Christine, I know things have been difficult
+                between us lately, and I know that there are times
+                when talking to me feels exhausting, especially
+                when we end up fighting over things that we could
+                have handled better. I want you to know that I
+                hear you, and I am not taking your feelings lightly.
+            </p>
+
+            <p>
+                I know you have been trying to be considerate,
+                even when it gets difficult for you. I am sorry
+                if there were moments when I made you feel like
+                you had to force yourself to understand me just
+                to avoid another argument. I never wanted our
+                relationship to become something where you have
+                to constantly choose between expressing how you
+                feel and keeping the peace between us.
+            </p>
+
+            <p>
+                I want you to feel comfortable telling me what
+                is bothering you, what makes you happy, what
+                makes you sad, and even the smallest things that
+                happen in your day. You do not have to worry
+                about being an annoyance to me. I genuinely want
+                to know about your life, your thoughts, and
+                everything that goes on in your world.
+            </p>
+
+            <p>
+                I know I am not perfect, and I know that saying
+                sorry is not enough if I keep repeating the same
+                mistakes. I want to work on myself, especially
+                when it comes to listening, understanding, and
+                being more patient with you. I do not want you
+                to feel like you are the only one trying to make
+                things work. I want to show you that I am willing
+                to put in the effort too, not just through my
+                words but through my actions.
+            </p>
+
+            <p>
+                Please do not feel like you have to pretend that
+                everything is okay just because I am trying to
+                stay positive. You are allowed to feel tired,
+                you are allowed to have bad days, and you are
+                allowed to take the time you need. I will not
+                expect you to figure everything out immediately.
+            </p>
+
+            <p>
+                I still want the little things with you, the
+                random conversations, the laughter, the updates
+                about our days, and the moments when we do
+                absolutely nothing but enjoy each other's company.
+                I miss those things, and I hope we can slowly
+                find our way back to them.
+            </p>
+
+            <p>
+                I still want to celebrate Christmas and New Year
+                with you. I still want to make more memories,
+                experience more things, and grow alongside you.
+                I am not expecting everything to magically become
+                perfect overnight, but I genuinely hope we can
+                make things better one step at a time.
+            </p>
+
+            <p>
+                Christine, please remember that you are loved,
+                appreciated, and heard. You do not have to earn
+                my love by always being understanding or by
+                hiding the things that hurt you. I want to love
+                you even on the days when things are difficult,
+                and I want us to learn how to love each other
+                better through those days.
+            </p>
+
+            <p>
+                I am still here, not because I expect you to be
+                okay immediately, but because you matter to me.
+                I want to keep choosing you while also learning
+                how to become a better partner for you.
+            </p>
+
+            <p class="signature">
+                I love you, Christine. Always remember that.
+                ❤️
+                <br><br>
+                Your bombai.
+            </p>
+
+        </div>
+
+        <div class="small">
+            END OF YOUR FIRST LITTLE GIFT 🌹
+        </div>
+
+    </div>
+
+
+    <!-- DAY 2: H IS FOR HELLO KITTY -->
+
+    <div id="helloKittyPage" class="hidden container brown-theme">
+
+        <div class="date" style="color:#e6c5a5;">
+            DAY 2 • DECEMBER 17
+        </div>
+
+        <h1>H is for Hello Kitty 🤎</h1>
+
+        <p>
+            A little brown kitty surprise, made with lots of affection.
+        </p>
+
+        <div class="kitty-stage" aria-label="Animated brown cat silhouette">
+
+            <div class="kitty">
+
+                <div class="kitty-ear left"></div>
+                <div class="kitty-ear right"></div>
+                <div class="kitty-head"></div>
+                <div class="kitty-bow"><span></span></div>
+                <div class="kitty-eye left"></div>
+                <div class="kitty-eye right"></div>
+                <div class="kitty-nose"></div>
+                <div class="kitty-whisker w1"></div>
+                <div class="kitty-whisker w2"></div>
+                <div class="kitty-whisker w3"></div>
+                <div class="kitty-whisker w4"></div>
+
+            </div>
+
+        </div>
+
+        <div class="brown-note">
+
+            <h3 style="text-align:center;">
+                A tiny reminder for Christine ☕
+            </h3>
+
+            <p>
+                Just like this little kitty, I hope this gift
+                brings a smile to your face. I wanted to make
+                something that feels warm, soft, and comforting,
+                because you deserve little moments that make
+                your day better.
+            </p>
+
+            <p>
+                Thank you for being someone I want to make these
+                little surprises for. I hope you know that even
+                the smallest things about you are worth appreciating.
+            </p>
+
+            <p style="text-align:center;color:#e6c5a5;">
+                With lots of warmth, your bombai. 🤎
+            </p>
+
+        </div>
+
+        <h3 style="margin-top:25px;">
+            Until the next little surprise...
+        </h3>
+
+        <p class="lock-message" id="rLockText">
+            Your next gift opens at midnight, Philippine time.
+        </p>
+
+        <div class="countdown" id="rCountdown">
+
+            <div class="time-box">
+                <strong id="rDays">00</strong>
+                <span>DAYS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="rHours">00</strong>
+                <span>HOURS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="rMinutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="rSeconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+
+        </div>
+
+        <button
+            id="openDiaryButton"
+            onclick="openDiary()"
+            disabled
+            style="opacity:.5;cursor:not-allowed;"
+        >
+            Open the Next Surprise 📖
+        </button>
+
+        <p class="small" style="color:#d9b99d;">
+            DAY 2 • A LITTLE SOMETHING JUST FOR YOU
+        </p>
+
+    </div>
+
+
+    <!-- DAY 3: R IS FOR 100 REASONS -->
+
+    <div id="reasonsPage" class="hidden container diary-theme">
+
+        <div class="date">DAY 3 • DECEMBER 18</div>
+
+        <div id="diaryCover" class="diary-cover">
+
+            <div class="book-heart">♡</div>
+
+            <h1>R is for Reasons</h1>
+
+            <p>
+                100 little reasons why you are someone special to me.
+            </p>
+
+            <p style="font-size:13px;">
+                A diary written for Christine, with love. 💗
+            </p>
+
+            <button onclick="startDiary()">
+                Open My Diary 📖
+            </button>
+
+        </div>
+
+        <div id="diaryContent" class="hidden">
+
+            <h2>My Little Diary for You</h2>
+
+            <p class="diary-progress" id="diaryProgress">
+                PAGE 1 OF 10
+            </p>
+
+            <div class="diary-page">
+
+                <h3 id="diaryPageTitle">
+                    A few reasons...
+                </h3>
+
+                <ol class="reason-list" id="reasonList"></ol>
+
+            </div>
+
+            <div class="diary-controls">
+
+                <button onclick="previousDiaryPage()" id="previousDiaryButton">
+                    ← Previous
+                </button>
+
+                <button onclick="nextDiaryPage()" id="nextDiaryButton">
+                    Next →
+                </button>
+
+            </div>
+
+            <div id="finalDiaryLetter" class="final-diary-letter hidden">
+
+                <h3 style="text-align:center;">
+                    And One More Thing, Christine... 💌
+                </h3>
+
+                <p>
+                    After all these reasons, I hope you understand
+                    that this diary is not meant to say that you
+                    have to be perfect. You don't. You can have
+                    quiet days, difficult days, and days when you
+                    don't feel like yourself. You are still someone
+                    worth appreciating.
+                </p>
+
+                <p>
+                    I am still courting you, and I know that feelings
+                    should never be rushed or demanded. I simply
+                    want to keep showing you, through little efforts
+                    and genuine actions, how much you mean to me.
+                    Thank you for letting me get to know you and
+                    for being part of the story that inspired these gifts.
+                </p>
+
+                <p>
+                    I hope these 100 reasons remind you that you are
+                    appreciated, not just today, but in all the
+                    ordinary days too.
+                </p>
+
+                <p style="text-align:center;color:#ffc3dc;">
+                    Always cheering for you, Christine. ❤️
+                    <br><br>
+                    Your bombai.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// PHILIPPINE TIME SETTINGS
+// The gifts unlock at 12:00 AM (midnight) in Asia/Manila (UTC+8).
+
+const HELLO_KITTY_UNLOCK =
+    new Date("2026-12-17T00:00:00+08:00").getTime();
+
+const REASONS_UNLOCK =
+    new Date("2026-12-18T00:00:00+08:00").getTime();
+
+
+function philippinesNowText() {
+    return new Intl.DateTimeFormat("en-PH", {
+        timeZone: "Asia/Manila",
+        dateStyle: "long",
+        timeStyle: "medium"
+    }).format(new Date());
+}
+
+
+// SHOW THE FIRST GIFT
+
+function reveal() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("gift").classList.remove("hidden");
+}
+
+
+// SWITCH BETWEEN GIFT PAGES
+
+function showPage(pageId) {
+
+    ["welcome", "gift", "helloKittyPage", "reasonsPage"].forEach(function(id) {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+
+// OPEN HELLO KITTY GIFT
+
+function openHelloKitty() {
+
+    if (Date.now() >= HELLO_KITTY_UNLOCK) {
+
+        showPage("helloKittyPage");
+
+    } else {
+
+        showPage("gift");
+
+        alert("This surprise opens at 12:00 AM Philippine time. 🤎");
+
+    }
+
+}
+
+
+// OPEN THE DIARY
+
+function openDiary() {
+
+    if (Date.now() >= REASONS_UNLOCK) {
+
+        showPage("reasonsPage");
+
+    }
+
+}
+
+
+// UPDATE COUNTDOWN
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    const remaining = Math.max(0, REASONS_UNLOCK - now);
+
+    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+
+    const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+
+    const seconds = Math.floor((remaining / 1000) % 60);
+
+
+    document.getElementById("rDays").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("rHours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("rMinutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("rSeconds").textContent =
+        String(seconds).padStart(2, "0");
+
+
+    const openButton = document.getElementById("openDiaryButton");
+
+    const lockText = document.getElementById("rLockText");
+
+
+    if (now >= REASONS_UNLOCK) {
+
+        openButton.disabled = false;
+
+        openButton.style.opacity = "1";
+
+        openButton.style.cursor = "pointer";
+
+        lockText.textContent =
+            "Your next gift is ready! The diary is now unlocked. 🤎";
+
+    } else {
+
+        openButton.disabled = true;
+
+        openButton.style.opacity = ".5";
+
+        openButton.style.cursor = "not-allowed";
+
+        lockText.textContent =
+            "Your next gift opens at 12:00 AM, December 18, Philippine time.";
+
+    }
+
+}
+
+
+// 100 DIARY REASONS
+
+const reasons = [
+
+    "I love how you can make an ordinary day feel special.",
+    "I love the way your presence can brighten my mood.",
+    "I love getting to know the little things about you.",
+    "I love hearing about how your day went.",
+    "I love the way you express your thoughts.",
+    "I love that you are your own person.",
+    "I love your smile and the happiness it brings.",
+    "I love the moments when we laugh together.",
+    "I love our random conversations.",
+    "I love that there is always something new to learn about you.",
+
+    "I love how your messages can make me smile.",
+    "I love the little updates you share with me.",
+    "I love hearing about the things you enjoy.",
+    "I love how you have your own opinions.",
+    "I love the way you see the world.",
+    "I love your unique personality.",
+    "I love the little details that make you, you.",
+    "I love that you do not have to pretend to be someone else.",
+    "I love your sense of humor.",
+    "I love every memory we have started making.",
+
+    "I love that I can look forward to talking with you.",
+    "I love the comfort of a simple conversation with you.",
+    "I love how even a small interaction can stay in my mind.",
+    "I love learning what makes you happy.",
+    "I love discovering your favorite things.",
+    "I love hearing your stories.",
+    "I love the way you can be thoughtful.",
+    "I love your honesty.",
+    "I love that your feelings matter and deserve to be heard.",
+    "I love how much there is to appreciate about you.",
+
+    "I love your strength, even when you do not notice it.",
+    "I love that you keep going through difficult days.",
+    "I love the effort you put into the things that matter to you.",
+    "I love how you can be caring in your own way.",
+    "I love the kindness you show to people.",
+    "I love that you have dreams and goals of your own.",
+    "I love hearing about what you want to achieve.",
+    "I love seeing you enjoy the things you are passionate about.",
+    "I love how you make little moments memorable.",
+    "I love the way you can make me curious about something new.",
+
+    "I love that I can appreciate you without needing a special occasion.",
+    "I love the excitement of getting a message from you.",
+    "I love the peaceful moments when we simply talk.",
+    "I love how there is always more to learn about you.",
+    "I love the way you make simple things feel meaningful.",
+    "I love your individuality.",
+    "I love that you have your own pace and your own path.",
+    "I love that you deserve patience and understanding.",
+    "I love the chance to support you in your goals.",
+    "I love being able to cheer you on.",
+
+    "I love how you inspire me to be more thoughtful.",
+    "I love that you remind me to listen better.",
+    "I love the opportunity to understand you more.",
+    "I love that getting to know you is never just one moment.",
+    "I love the small things you might think nobody notices.",
+    "I love the way your name can make me smile.",
+    "I love having someone like you to write these little gifts for.",
+    "I love that you make creativity feel worthwhile.",
+    "I love the thought of making you smile with a surprise.",
+    "I love finding ways to show you that I appreciate you.",
+
+    "I love that there are so many things I can say about you.",
+    "I love your little habits and the details that make you unique.",
+    "I love the way you can turn a normal conversation into a memory.",
+    "I love the moments when we understand each other.",
+    "I love that we can learn from misunderstandings.",
+    "I love the chance to become a better listener.",
+    "I love that your comfort matters to me.",
+    "I love that you can be honest about how you feel.",
+    "I love that you are allowed to have good days and bad days.",
+    "I love that you do not need to be perfect to be appreciated.",
+
+    "I love the person you are today.",
+    "I love the person you are still becoming.",
+    "I love your curiosity.",
+    "I love your little reactions to things.",
+    "I love the way you share what is on your mind.",
+    "I love your perspective, even when it is different from mine.",
+    "I love that you have things that make you uniquely happy.",
+    "I love how much personality can fit into the smallest details.",
+    "I love the memories we have and the ones still waiting to happen.",
+    "I love that I get to know you one conversation at a time.",
+
+    "I love the warmth I feel when I think of you.",
+    "I love that you give me reasons to be creative.",
+    "I love making something with you in mind.",
+    "I love that your happiness is something I genuinely wish for.",
+    "I love seeing you feel proud of yourself.",
+    "I love that you deserve gentleness and respect.",
+    "I love the little moments that make me miss talking to you.",
+    "I love how a simple hello from you can mean a lot.",
+    "I love that there is no need to rush getting to know each other.",
+    "I love the chance to show care through actions, not only words.",
+
+    "I love that I can keep learning how to understand you better.",
+    "I love the thought of making more happy memories with you.",
+    "I love that you are someone worth celebrating.",
+    "I love that you are important in your own way.",
+    "I love the way you make this little gift series meaningful.",
+    "I love that I can dedicate these pages to you.",
+    "I love every little reason that reminds me to appreciate you.",
+    "I love that you are Christine.",
+    "I love that I get to say these 100 reasons are for you.",
+    "And most of all, I love that you are someone I am grateful to know."
+
+];
+
+
+let diaryPage = 0;
+
+const reasonsPerPage = 10;
+
+
+// START THE DIARY
+
+function startDiary() {
+
+    document.getElementById("diaryCover").classList.add("hidden");
+
+    document.getElementById("diaryContent").classList.remove("hidden");
+
+    diaryPage = 0;
+
+    showDiaryPage();
+
+}
+
+
+// DISPLAY DIARY PAGE
+
+function showDiaryPage() {
+
+    const list = document.getElementById("reasonList");
+
+    list.innerHTML = "";
+
+
+    const first = diaryPage * reasonsPerPage;
+
+    const last = Math.min(first + reasonsPerPage, reasons.length);
+
+
+    for (let i = first; i < last; i++) {
+
+        const item = document.createElement("li");
+
+        item.innerHTML = "<span>" + (i + 1) + ".</span>" + reasons[i];
+
+        list.appendChild(item);
+
+    }
+
+
+    document.getElementById("diaryPageTitle").textContent =
+        diaryPage === 0 ? "The first ten reasons..." : "A few more reasons...";
+
+
+    document.getElementById("diaryProgress").textContent =
+        "PAGE " + (diaryPage + 1) + " OF 10";
+
+
+    document.getElementById("previousDiaryButton").disabled =
+        diaryPage === 0;
+
+
+    document.getElementById("nextDiaryButton").textContent =
+        diaryPage === 9 ? "Finish Diary ♡" : "Next →";
+
+
+    document.getElementById("finalDiaryLetter").classList.add("hidden");
+
+}
+
+
+// PREVIOUS DIARY PAGE
+
+function previousDiaryPage() {
+
+    if (diaryPage > 0) {
+
+        diaryPage--;
+
+        showDiaryPage();
+
+    }
+
+}
+
+
+// NEXT DIARY PAGE
+
+function nextDiaryPage() {
+
+    if (diaryPage < 9) {
+
+        diaryPage++;
+
+        showDiaryPage();
+
+    } else {
+
+        document.getElementById("finalDiaryLetter").classList.remove("hidden");
+
+        document.getElementById("finalDiaryLetter").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        document.getElementById("nextDiaryButton").textContent =
+            "You finished the diary ♡";
+
+        document.getElementById("nextDiaryButton").disabled = true;
+
+    }
+
+}
+
+
+// FLOATING HEARTS ANIMATION
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+
+// START THE ANIMATIONS AND COUNTDOWN
+
+setInterval(createHeart, 500);
+
+setInterval(updateCountdown, 1000);
+
+updateCountdown();
+
+
+// ADD NEXT SURPRISE BUTTON TO THE FIRST GIFT
+
+const firstGift = document.getElementById("gift");
+
+const nextGiftButton = document.createElement("button");
+
+nextGiftButton.textContent = "Next Surprise 🤎";
+
+nextGiftButton.onclick = openHelloKitty;
+
+firstGift.appendChild(nextGiftButton);
+
+</script>
+
+</body>
+</html>
